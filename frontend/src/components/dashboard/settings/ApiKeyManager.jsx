@@ -39,7 +39,8 @@ const ApiKeyManager = ({ settings, onUpdate }) => {
     };
 
     const appBaseUrl = import.meta.env.VITE_API_BASE_URL || window.location.origin;
-    const fullApiKeyLink = `${appBaseUrl}/api/ingest/${settings.id}/${revealedKey || '{apiKey}'}`;
+    // La clé n'est stockée que hachée : hors régénération, on affiche un emplacement explicite.
+    const fullApiKeyLink = `${appBaseUrl}/api/ingest/${settings.id}/${revealedKey || 'VOTRE_CLE_API'}`;
 
     return (
         <div className="bg-slate-800 shadow rounded-lg divide-y divide-slate-700 flex flex-col">
@@ -59,6 +60,12 @@ const ApiKeyManager = ({ settings, onUpdate }) => {
                             <ContentCopyIcon className="h-5 w-5 text-slate-400" />
                         </button>
                     </div>
+                    {!revealedKey && (
+                        <p className="mt-2 text-xs text-slate-500">
+                            Remplacez <code>VOTRE_CLE_API</code> par votre clé complète. Pour des raisons de sécurité,
+                            elle n’est affichée qu’une seule fois, juste après sa régénération.
+                        </p>
+                    )}
                 </div>
 
                 <div className="mt-4">
